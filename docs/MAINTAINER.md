@@ -29,7 +29,7 @@ git push -u origin feat/my-feature
 
 正式站：<https://token-territory-taiwan.vercel.app/>
 
-既有 Vercel 專案應保留，避免另建正式站或改變 OAuth redirect。若要啟用 Git 自動部署：在既有專案 Settings → Git 選擇本 repository，Production Branch 設為 `main`；框架 Vite、Build Command `npm run build`、Output Directory `dist`。連線完成後須驗證 main 的 commit 對應正式網址，並確認 PR 的 preview 網址。若 Git 尚未連線，目前仍由原本 Vercel source deployment 流程發版。
+既有 Vercel 專案已綁定 [kkklaugh/token-territory-taiwan](https://github.com/kkklaugh/token-territory-taiwan)。保留原正式站與 OAuth redirect，Production Branch 應為 `main`；框架 Vite、Build Command `npm run build`、Output Directory `dist`。每次更新 `main` 後，確認 Vercel deployment 的 Git commit SHA、部署狀態及正式網址；PR 的 preview 用於測試。
 
 - Production：只使用既有正式 Supabase 專案的公開設定。
 - Preview/dev：預設沙盒；如需測試登入，使用獨立測試 Supabase 專案及 OAuth redirect allowlist，勿在 preview 使用正式入帳。
