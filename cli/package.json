@@ -1,0 +1,17 @@
+{
+  "name": "token-territory-sync",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "token-territory-sync": "./bin.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin.mjs",
+    "collect.mjs"
+  ],
+  "license": "UNLICENSED",
+  "private": true
+}

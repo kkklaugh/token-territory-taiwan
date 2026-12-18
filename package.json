@@ -1,0 +1,31 @@
+{
+  "name": "token-territory-taiwan",
+  "version": "0.5.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && node scripts/standalone.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "sync": "node cli/bin.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.1",
+    "jose": "^6.3.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@playwright/test": "^1.52.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.0",
+    "vitest": "^3.1.0"
+  }
+}

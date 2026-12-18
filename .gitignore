@@ -1,0 +1,39 @@
+# Dependencies and generated output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+test-results/
+playwright-report/
+.cache/
+*.tsbuildinfo
+
+# Local environment, deployment credentials and data
+.env
+.env.*
+.env*
+!.env.example
+.vercel/
+.supabase/
+supabase/.temp/
+supabase/.branches/
+.data/
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# Agent/editor/OS state
+.codex/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local release archives and standalone preview builds
+Token-Territory-Taiwan*.zip
+Token-Territory-Taiwan*.html

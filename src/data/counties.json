@@ -1,0 +1,222 @@
+[
+  {
+    "id": "keelung",
+    "name": "基隆市",
+    "level": "county",
+    "parent_id": null,
+    "population": 359836,
+    "initial_defense": 500,
+    "owner": null,
+    "current_defense": 500
+  },
+  {
+    "id": "taipei",
+    "name": "臺北市",
+    "level": "county",
+    "parent_id": null,
+    "population": 2439507,
+    "initial_defense": 2440,
+    "owner": null,
+    "current_defense": 2440
+  },
+  {
+    "id": "new-taipei",
+    "name": "新北市",
+    "level": "county",
+    "parent_id": null,
+    "population": 4044831,
+    "initial_defense": 4045,
+    "owner": null,
+    "current_defense": 4045
+  },
+  {
+    "id": "taoyuan",
+    "name": "桃園市",
+    "level": "county",
+    "parent_id": null,
+    "population": 2355106,
+    "initial_defense": 2356,
+    "owner": null,
+    "current_defense": 2356
+  },
+  {
+    "id": "hsinchu-city",
+    "name": "新竹市",
+    "level": "county",
+    "parent_id": null,
+    "population": 455740,
+    "initial_defense": 500,
+    "owner": null,
+    "current_defense": 500
+  },
+  {
+    "id": "hsinchu",
+    "name": "新竹縣",
+    "level": "county",
+    "parent_id": null,
+    "population": 597235,
+    "initial_defense": 598,
+    "owner": null,
+    "current_defense": 598
+  },
+  {
+    "id": "miaoli",
+    "name": "苗栗縣",
+    "level": "county",
+    "parent_id": null,
+    "population": 531172,
+    "initial_defense": 532,
+    "owner": null,
+    "current_defense": 532
+  },
+  {
+    "id": "taichung",
+    "name": "臺中市",
+    "level": "county",
+    "parent_id": null,
+    "population": 2868465,
+    "initial_defense": 2869,
+    "owner": null,
+    "current_defense": 2869
+  },
+  {
+    "id": "changhua",
+    "name": "彰化縣",
+    "level": "county",
+    "parent_id": null,
+    "population": 1210206,
+    "initial_defense": 1211,
+    "owner": null,
+    "current_defense": 1211
+  },
+  {
+    "id": "nantou",
+    "name": "南投縣",
+    "level": "county",
+    "parent_id": null,
+    "population": 467881,
+    "initial_defense": 500,
+    "owner": null,
+    "current_defense": 500
+  },
+  {
+    "id": "yunlin",
+    "name": "雲林縣",
+    "level": "county",
+    "parent_id": null,
+    "population": 650989,
+    "initial_defense": 651,
+    "owner": null,
+    "current_defense": 651
+  },
+  {
+    "id": "chiayi-city",
+    "name": "嘉義市",
+    "level": "county",
+    "parent_id": null,
+    "population": 261592,
+    "initial_defense": 500,
+    "owner": null,
+    "current_defense": 500
+  },
+  {
+    "id": "chiayi",
+    "name": "嘉義縣",
+    "level": "county",
+    "parent_id": null,
+    "population": 473181,
+    "initial_defense": 500,
+    "owner": null,
+    "current_defense": 500
+  },
+  {
+    "id": "tainan",
+    "name": "臺南市",
+    "level": "county",
+    "parent_id": null,
+    "population": 1852477,
+    "initial_defense": 1853,
+    "owner": null,
+    "current_defense": 1853
+  },
+  {
+    "id": "kaohsiung",
+    "name": "高雄市",
+    "level": "county",
+    "parent_id": null,
+    "population": 2718545,
+    "initial_defense": 2719,
+    "owner": null,
+    "current_defense": 2719
+  },
+  {
+    "id": "pingtung",
+    "name": "屏東縣",
+    "level": "county",
+    "parent_id": null,
+    "population": 782256,
+    "initial_defense": 783,
+    "owner": null,
+    "current_defense": 783
+  },
+  {
+    "id": "yilan",
+    "name": "宜蘭縣",
+    "level": "county",
+    "parent_id": null,
+    "population": 449336,
+    "initial_defense": 500,
+    "owner": null,
+    "current_defense": 500
+  },
+  {
+    "id": "hualien",
+    "name": "花蓮縣",
+    "level": "county",
+    "parent_id": null,
+    "population": 312807,
+    "initial_defense": 500,
+    "owner": null,
+    "current_defense": 500
+  },
+  {
+    "id": "taitung",
+    "name": "臺東縣",
+    "level": "county",
+    "parent_id": null,
+    "population": 208320,
+    "initial_defense": 500,
+    "owner": null,
+    "current_defense": 500
+  },
+  {
+    "id": "penghu",
+    "name": "澎湖縣",
+    "level": "county",
+    "parent_id": null,
+    "population": 106716,
+    "initial_defense": 500,
+    "owner": null,
+    "current_defense": 500
+  },
+  {
+    "id": "kinmen",
+    "name": "金門縣",
+    "level": "county",
+    "parent_id": null,
+    "population": 139313,
+    "initial_defense": 500,
+    "owner": null,
+    "current_defense": 500
+  },
+  {
+    "id": "lienchiang",
+    "name": "連江縣",
+    "level": "county",
+    "parent_id": null,
+    "population": 13621,
+    "initial_defense": 500,
+    "owner": null,
+    "current_defense": 500
+  }
+]

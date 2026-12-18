@@ -1,1 +1,55 @@
-# token-territory-taiwan
+# Token 疆域戰｜GitHub Territory: Taiwan
+
+以 GitHub Commit 和 Pull Request 貢獻轉換虛擬火力，在台灣 22 縣市地圖上與四軍玩家共同攻佔及增援領地。支援電腦與手機，不必提供 AI API Key。
+
+**[正式戰局](https://token-territory-taiwan.vercel.app/)** ｜目前版本：v0.5.2 ｜ [更新紀錄](CHANGELOG.md) ｜ [維護指南](docs/MAINTAINER.md)
+
+本遊戲為虛構領地競賽，陣營名稱僅供遊戲角色扮演。
+
+## 補給與戰鬥
+- GitHub 官方 GraphQL 的 Commit / PR 貢獻計數：100 FP / commit、500 FP / PR。
+- 首次同步以 GitHub 官方 API 按 365 日區間加總可取得的歷年 Commit、PR，包含今日，依原倍率一次入帳、不受每日上限限制。舊玩家扣除所有已領取 GitHub 火力，已花費也會扣除；其餘不倒扣既有火力。後續僅認列首次同步後新增的貢獻，可補領最近七天 UTC 日期。僅讀取數量，不請求 repo 權限或程式碼；GitHub 貢獻圖條件與延遲適用。PR 指 GitHub 認列的開啟 PR，不限合併。
+- 相同 GitHub 數字 ID 全站僅能綁定一名玩家。各日期兩種數量分別保存最高值，已認列不再入帳，下降不倒扣。每日最多 10,000 FP；30 秒同步冷卻。資料驗證與入帳由 Edge Function + PostgreSQL 交易完成，前端不能自填正式數量。
+- Google 舊玩家保留軍籍，從「同步貢獻」綁定 GitHub；新玩家直接 GitHub 登入，初次隨機分至國冥軍（藍）、冥眾軍（白）、民禁軍（綠）、共殘軍（紅）。
+- 投入火力永久計入本軍在該縣市駐軍；中立達門檻、敵區嚴格超越領先軍才佔領，平手維持現任。4 軍總量決定領地。伺服器以交易、列鎖與 request UUID 確保扣款及戰局一致。
+- 遊戲原有 Token 歷史、玩家與領地保留；不再提供新 Token/CLI/Profile 入帳。舊程式僅為歷史測試保留。
+- GitHub 活動可能被刻意刷 commit/PR；官方數據不等於高品質貢獻。每日上限減輕濫用但非完整反作弊。公開／可見貢獻才可辨識，不保證私人 repo 或尚未被 GitHub 認列的提交。
+- 桌面單頁戰略儀表板：適應瀏覽器可視高度，火力面板及地圖固定，長列表局部捲動；手機保留頁面垂直捲動。
+- 支援手機地圖選取、投入滑桿、最低佔領快捷鍵、出征軌跡、衝擊波、領地換色、戰報及 reduced-motion。沙盒測試獨立於正式資料庫。
+
+## 執行
+Node.js 22+：
+```sh
+npm ci
+npm run dev
+npm test
+npm run build
+```
+預設 dev / 本地獨立 HTML 為沙盒；正式版使用 Vercel + Supabase。測試與 build 不需要任一正式金鑰。
+
+安裝完成後在終端機輸出的 localhost 網址開啟沙盒，選擇「同步貢獻」→「模擬歷史補給」，立即測試進攻。獨立 HTML 位於 `dist/token-territory-preview.html`。
+正式部署：Vercel 設置 SUPABASE_URL、SUPABASE_PUBLISHABLE_KEY（只能是 publishable/anon key），build command npm run build、output dist。
+本地正式模式需在 .env.local 設置上述變數及 VITE_TERRITORY_CLOUD=1；Edge Function CORS 及 OAuth redirect 必須另配置本機 URL。
+
+## Supabase 初始化 / 升級
+全新專案依序執行 supabase/schema.sql、profile_sync.sql、profile_mvp_no_bio.sql、github_supply.sql、github_lifetime.sql。已有 v0.5 僅執行 github_lifetime.sql；v0.4.1 依序執行 github_supply.sql、github_lifetime.sql。完成後部署 supabase/functions/github-sync/index.ts 及 github.ts（同資料夾）。Edge function 在函式體驗證玩家 JWT via auth.getUser，使用 service role 僅伺服器入帳，不接受「數量／玩家 ID」作為請求欄位。
+既有 Google provider 維持；GitHub OAuth App 的 Homepage URL 為正式網址，callback URL 為 https://<project-ref>.supabase.co/auth/v1/callback。Client ID / Client Secret 直接輸入 Supabase Auth GitHub provider，啟用 manual identity linking。不要將秘密寫入程式碼。Site URL / redirect allowlist 保留正式域名及 /?github=1（如有需要），只允許自己的網域。
+使用 Supabase JS PKCE OAuth；不額外儲存 GitHub provider token、不把 token 寫入 DB 或日誌。Supabase Auth session 可能持有 provider token，重新登入或 token 失效時重新授權即可。
+
+## 目錄
+- src/data：行政區資料、地圖投影、GeoJSON
+- src/components：地圖及 GitHub 補給面板
+- src/game：雲端介面、型別、沙盒儲存
+- shared：戰鬥及沙盒 GitHub 規則
+- supabase：歷史 schema、升級 SQL、GitHub Edge Function
+- api/config.mjs：公開設定；api/sync.mjs：舊 CLI 410
+- tests：遊戲規則、PGlite SQL 整合，以及模擬 GitHub API 測試
+- cli、server、歷史 profile/chatgpt 元件：過去版本測試保留，v0.5 介面不使用。
+
+## 維護與合作
+
+- 使用 Git branch + PR，每次透過 GitHub Actions 自動執行測試與建置；細節見 [維護指南](docs/MAINTAINER.md)。
+- 每次升級記錄於 [CHANGELOG](CHANGELOG.md)；SQL 版本及部署順序見 [Supabase 文件](supabase/README.md)。
+- 地圖、人口來源及第三方資料授權見 [資料來源](docs/DATA_SOURCES.md)。
+- 僅公開程式碼與 schema，不含玩家資料、秘密金鑰或正式環境變數。
+- 原創程式碼尚未選定開源授權；公開原始碼不代表已授予任意重製、修改或散布的授權。第三方資料仍依其原授權。
