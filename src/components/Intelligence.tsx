@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import type {CampaignIntelligence} from '../game/intelligence';
+import {regionName} from '../game/townships';
 import {teamInfo} from '../../shared/rules.mjs';
 
 const fmt=(v:number)=>v.toLocaleString('en-US');
@@ -57,17 +58,17 @@ export function StrategyIntelligence({stats,available,selected,onSelect}:{stats:
    <div className="intel-comparison">
     {stats.armies.map(a=><span key={a.id} style={{color:a.color}}><i style={{background:a.color}}/>{a.name.slice(0,-1)} {available?percent(stats.total?a.total/stats.total:0):'—'}</span>)}
    </div>
-   <div className="intel-label">領土控制率<span>縣市數</span></div>
+   <div className="intel-label">領土控制率<span>行政區數</span></div>
    <div className="intel-stack territory-stack">{available&&<>{stats.armies.map(a=><i key={a.id} style={{width:(territories?a.territories/territories*100:0)+'%',background:a.color}} title={a.name+' '+percent(territories?a.territories/territories:0)}/>)}<i style={{width:(territories?territoryNeutral/territories*100:0)+'%',background:'#52616d'}} title={'中立 '+territoryNeutral+' 地'}/></>}</div>
-   <div className="intel-label population-label">人口控制率<span>領土 / 人口</span></div>
+   <div className="intel-label population-label">人口控制率<span>{territories===368?'估算':'領土 / 人口'}</span></div>
    <div className="intel-stack population-stack">{available&&<>{stats.armies.map(a=><i key={a.id} style={{width:a.populationRate*100+'%',background:a.color}} title={a.name+' '+percent(a.populationRate)}/>)}<i style={{width:popNeutral*100+'%',background:'#52616d'}} title={'中立 '+percent(popNeutral)}/></>}</div>
    <div className="intel-comparison population-comparison">{stats.armies.map(a=><span key={a.id} title={a.name+' 領土 / 人口'} style={{color:a.color}}><i style={{background:a.color}}/>{available?percent(territories?a.territories/territories:0):'—'} / {available?percent(a.populationRate):'—'}</span>)}<span><i style={{background:'#52616d'}}/>{available?percent(territories?territoryNeutral/territories:0):'—'} / {available?percent(popNeutral):'—'}</span></div>
   </div>
   <div className="intel-group hot-group"><div className="intel-label">熱門戰區<span>總駐軍</span></div>
-   {available&&stats.hot.length?stats.hot.map(r=><button key={r.region.id} className={'intel-region '+(selected===r.region.id?'selected':'')} onClick={()=>onSelect(r.region.id)}><span><i style={{background:teamInfo(r.region.owner)?.color??'#52616d'}}/>{r.region.name}</span><b>{fmt(r.total)} FP</b></button>):<p className="intel-empty">{available?'尚無駐軍':'等待戰局同步'}</p>}
+   {available&&stats.hot.length?stats.hot.map(r=><button key={r.region.id} className={'intel-region '+(selected===r.region.id?'selected':'')} onClick={()=>onSelect(r.region.id)}><span><i style={{background:teamInfo(r.region.owner)?.color??'#52616d'}}/>{regionName(r.region)}</span><b>{fmt(r.total)} FP</b></button>):<p className="intel-empty">{available?'尚無駐軍':'等待戰局同步'}</p>}
   </div>
   <div className="intel-group conflict-group"><div className="intel-label">激戰區域<span>領先差額</span></div>
-   {available&&stats.contested.length?stats.contested.map(r=><button key={r.region.id} className={'intel-region '+(selected===r.region.id?'selected':'')} onClick={()=>onSelect(r.region.id)} title={(teamInfo(r.leader.id)?.name??'')+' / '+(teamInfo(r.challenger.id)?.name??'')}><span><i className="conflict-dot"/>{r.region.name}</span><b>{fmt(r.gap)} FP</b></button>):<p className="intel-empty">{available?'尚無雙軍交鋒':'等待戰局同步'}</p>}
+   {available&&stats.contested.length?stats.contested.map(r=><button key={r.region.id} className={'intel-region '+(selected===r.region.id?'selected':'')} onClick={()=>onSelect(r.region.id)} title={(teamInfo(r.leader.id)?.name??'')+' / '+(teamInfo(r.challenger.id)?.name??'')}><span><i className="conflict-dot"/>{regionName(r.region)}</span><b>{fmt(r.gap)} FP</b></button>):<p className="intel-empty">{available?'尚無雙軍交鋒':'等待戰局同步'}</p>}
   </div>
   <div className="intel-group today-group"><div className="intel-label">今日戰況<span>臺灣時間</span></div>
    <div className="today-supply"><span>新增軍火</span><b>+<AnimatedNumber value={stats.todaySupply} partial={stats.partialSync} available={available}/> FP</b></div>

@@ -1,6 +1,6 @@
 import {useState} from 'react';
 
-const message='v0.6.1 · 每日簽到新增 500 FP 基礎補給，昨日有活動即可領取。　｜　v0.6.0 · 四軍軍力、戰略情報及三種地圖模式已上線。';
+const message='v0.7.0 · 地圖自由縮放，沙盒開放 368 鄉鎮市區及鄰接戰術預覽；正式戰局暫維持縣市。　｜　每日簽到 500 FP。';
 
 export function ReleaseTicker(){
  const [paused,setPaused]=useState(false);

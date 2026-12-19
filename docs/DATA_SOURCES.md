@@ -9,6 +9,12 @@
 - 授權：上游 [README](https://github.com/g0v/twgeojson#cc0-10-universal) 標示 [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)。
 - 本專案將其轉換為 GeoJSON（縣市 ID、繁中名稱、行政層級），以簡化邊界及離島分圖呈現。地圖是遊戲示意，不是測量或法律行政區界定依據。
 
+## 鄉鎮市區界線（v0.7.0 沙盒）
+- [taiwan-atlas](https://github.com/dkaoster/taiwan-atlas) npm 固定版本 2021.9.20，檔案 towns-10t.json；圖資源自內政部鄉鎮市區界線。套件 MIT 授權見 [授權文件](TAIWAN_ATLAS_LICENSE.txt)。
+- 368 個鄉鎮市區以原始 TOWNCODE 建立唯一 ID（t- 前綴），縣市 ID 對應至既有 22 縣市。依共享且非零長度弧線建立 960 組無向鄰接關係，不將隔海或角點接觸算成鄰接。
+- 以共享弧線簡化及 delta 編碼生成 `township-shapes.json`，維持拓撲；`townships.json` 保存名稱、parent_id、人口估算、中立防禦及鄰接 ID。非測量／法律界線。重製方式見 `scripts/build-townships.py`。
+- 目前沙盒人口與初始防禦為 2025/12 原縣市總人口及防禦平均分配，**不是各鄉鎮戶籍人口**，介面已標明估算。
+
 ## 人口
 
 `src/data/counties.json` 使用 2025 年 12 月底戶籍人口作為中立防禦基礎（人口 / 1000 進位，最低 500）。人口為公開統計，非個人資料。
