@@ -2,7 +2,7 @@
 
 以 GitHub Commit 和 Pull Request 貢獻轉換虛擬火力，在台灣 22 縣市地圖上與四軍玩家共同攻佔及增援領地。支援電腦與手機，不必提供 AI API Key。
 
-**[正式戰局](https://token-territory-taiwan.vercel.app/)** ｜目前版本：v0.7.0 ｜ [更新紀錄](CHANGELOG.md) ｜ [維護指南](docs/MAINTAINER.md)
+**[正式戰局](https://token-territory-taiwan.vercel.app/)** ｜目前版本：v0.7.1 ｜ [更新紀錄](CHANGELOG.md) ｜ [維護指南](docs/MAINTAINER.md)
 
 本遊戲為虛構領地競賽，陣營名稱僅供遊戲角色扮演。
 

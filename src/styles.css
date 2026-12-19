@@ -581,3 +581,12 @@
 @media(max-height:810px) and (min-width:901px){.frontline-status{padding:4px 6px;margin:3px 0;gap:2px}}
 
 @media(hover:none){.zoom-map:not(.zoomed){touch-action:pan-y}}
+
+/* SVG focus should trace the administrative boundary, never its bounding box.
+   Keep keyboard focus visible without a large rectangular outline at high zoom. */
+.territory-map [role="button"]{-webkit-tap-highlight-color:transparent}
+.territory-map [role="button"]:focus,
+.territory-map [role="button"]:focus-visible{outline:none;outline-offset:0;box-shadow:none}
+.territory-map .region-shape:focus-visible:not([aria-pressed="true"]){stroke:#7ae6c5;stroke-width:2.5;stroke-dasharray:4 2}
+.territory-map [role="button"]:focus-visible:not(.region-shape) text,
+.territory-map text[role="button"]:focus-visible{fill:#e7ffe8;text-decoration:underline}
