@@ -1,6 +1,6 @@
 import {useState} from 'react';
 
-const message='v0.7.0 · 地圖自由縮放，沙盒開放 368 鄉鎮市區及鄰接戰術預覽；正式戰局暫維持縣市。　｜　每日簽到 500 FP。';
+const message='v0.7.1 · 修正地圖選取外框；沙盒開放 368 鄉鎮市區及鄰接戰術預覽，正式戰局暫維持縣市。　｜　每日簽到 500 FP。';
 
 export function ReleaseTicker(){
  const [paused,setPaused]=useState(false);
