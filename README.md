@@ -2,11 +2,12 @@
 
 以 GitHub Commit 和 Pull Request 貢獻轉換虛擬火力，在台灣 22 縣市地圖上與四軍玩家共同攻佔及增援領地。支援電腦與手機，不必提供 AI API Key。
 
-**[正式戰局](https://token-territory-taiwan.vercel.app/)** ｜目前版本：v0.6.0 ｜ [更新紀錄](CHANGELOG.md) ｜ [維護指南](docs/MAINTAINER.md)
+**[正式戰局](https://token-territory-taiwan.vercel.app/)** ｜目前版本：v0.6.1 ｜ [更新紀錄](CHANGELOG.md) ｜ [維護指南](docs/MAINTAINER.md)
 
 本遊戲為虛構領地競賽，陣營名稱僅供遊戲角色扮演。
 
 ## 補給與戰鬥
+- 每日簽到：臺灣時間每日 00:00 換日，前一日有首次加入、報到／領取、進攻／增援或成功 GitHub 同步即可領取 500 FP；無昨日活動可先報到，隔天領取。獎勵與 GitHub 補給分開計算，不可補領錯過日期。伺服器以玩家列鎖及玩家／日期唯一鍵去重。
 - GitHub 官方 GraphQL 的 Commit / PR 貢獻計數：100 FP / commit、500 FP / PR。
 - 首次同步以 GitHub 官方 API 按 365 日區間加總可取得的歷年 Commit、PR，包含今日，依原倍率一次入帳、不受每日上限限制。舊玩家扣除所有已領取 GitHub 火力，已花費也會扣除；其餘不倒扣既有火力。後續僅認列首次同步後新增的貢獻，可補領最近七天 UTC 日期。僅讀取數量，不請求 repo 權限或程式碼；GitHub 貢獻圖條件與延遲適用。PR 指 GitHub 認列的開啟 PR，不限合併。
 - 相同 GitHub 數字 ID 全站僅能綁定一名玩家。各日期兩種數量分別保存最高值，已認列不再入帳，下降不倒扣。每日最多 10,000 FP；30 秒同步冷卻。資料驗證與入帳由 Edge Function + PostgreSQL 交易完成，前端不能自填正式數量。
@@ -34,13 +35,13 @@ npm run build
 本地正式模式需在 .env.local 設置上述變數及 VITE_TERRITORY_CLOUD=1；Edge Function CORS 及 OAuth redirect 必須另配置本機 URL。
 
 ## Supabase 初始化 / 升級
-全新專案依序執行 supabase/schema.sql、profile_sync.sql、profile_mvp_no_bio.sql、github_supply.sql、github_lifetime.sql。已有 v0.5 僅執行 github_lifetime.sql；v0.4.1 依序執行 github_supply.sql、github_lifetime.sql。完成後部署 supabase/functions/github-sync/index.ts 及 github.ts（同資料夾）。Edge function 在函式體驗證玩家 JWT via auth.getUser，使用 service role 僅伺服器入帳，不接受「數量／玩家 ID」作為請求欄位。
+全新專案依序執行 supabase/schema.sql、profile_sync.sql、profile_mvp_no_bio.sql、github_supply.sql、github_lifetime.sql、daily_checkin.sql。已有 v0.5.1–v0.6.0 只需執行 daily_checkin.sql；v0.5.0 依序執行 github_lifetime.sql、daily_checkin.sql；v0.4.1 依序執行 github_supply.sql、github_lifetime.sql、daily_checkin.sql。完成後部署 supabase/functions/github-sync/index.ts 及 github.ts（同資料夾）。Edge function 在函式體驗證玩家 JWT via auth.getUser，使用 service role 僅伺服器入帳，不接受「數量／玩家 ID」作為請求欄位。
 既有 Google provider 維持；GitHub OAuth App 的 Homepage URL 為正式網址，callback URL 為 https://<project-ref>.supabase.co/auth/v1/callback。Client ID / Client Secret 直接輸入 Supabase Auth GitHub provider，啟用 manual identity linking。不要將秘密寫入程式碼。Site URL / redirect allowlist 保留正式域名及 /?github=1（如有需要），只允許自己的網域。
 使用 Supabase JS PKCE OAuth；不額外儲存 GitHub provider token、不把 token 寫入 DB 或日誌。Supabase Auth session 可能持有 provider token，重新登入或 token 失效時重新授權即可。
 
 ## 目錄
 - src/data：行政區資料、地圖投影、GeoJSON
-- src/components：地圖及 GitHub 補給面板
+- src/components：地圖、戰略情報、GitHub 補給及版本公告
 - src/game：雲端介面、型別、沙盒儲存
 - shared：戰鬥及沙盒 GitHub 規則
 - supabase：歷史 schema、升級 SQL、GitHub Edge Function

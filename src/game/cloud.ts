@@ -1,5 +1,5 @@
 import {createClient,type SupabaseClient} from '@supabase/supabase-js';
-import type {Game,Battle,ProfileClaim,GitHubStatus,GitHubResult} from './types';
+import type {Game,Battle,ProfileClaim,GitHubStatus,GitHubResult,CheckinStatus,CheckinResult} from './types';
 export const cloudMode=location.protocol==='https:'||import.meta.env.VITE_TERRITORY_CLOUD==='1';
 let clientPromise:Promise<SupabaseClient>|null=null;
 let googleEnabled:boolean|null=null,githubEnabled:boolean|null=null;
@@ -39,6 +39,8 @@ export const cloud={
  async githubIdentity(){const c=await cloudClient();const {data:{user}}=await c.auth.getUser();const {data:{session}}=await c.auth.getSession();
   return {linked:!!user?.identities?.some(i=>i.provider==='github'),hasToken:/^gh[ou]_/.test(session?.provider_token??'')};
  },
+ checkinStatus:()=>rpc<CheckinStatus>('tt_checkin_status'),
+ checkin:()=>rpc<CheckinResult>('tt_checkin'),
  githubStatus:()=>rpc<GitHubStatus|null>('tt_github_status'),
  async githubSync(){
   const c=await cloudClient();const {data:{session}}=await c.auth.getSession();
