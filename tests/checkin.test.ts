@@ -30,7 +30,7 @@ describe('daily check-in sandbox',()=>{
   const synced=simulateGithub(r.game,'b',5,1);
   expect(synced.event.credited).toBe(1000);
   expect(synced.game.players.find(p=>p.id==='b')?.pool).toBe(1500);
-  const attack=deploy(synced.game,'b','chiayi-city',500);
+  const attack=deploy(synced.game,'b',synced.game.regions.find(r=>r.parent_id==='chiayi-city')!.id,500);
   expect(attack.event.poolAfter).toBe(1000);
  });
 });

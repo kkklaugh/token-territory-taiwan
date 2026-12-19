@@ -6,7 +6,7 @@ import {simulateGithub} from '../shared/github.mjs';
 
 describe('campaign intelligence',()=>{
  it('counts reserve and deployed FP across all regions, including hostile garrisons',()=>{
-  let game=newMock();
+  let game=newMock('county');
   game=simulateGithub(game,'a',100,0).game;
   game=simulateGithub(game,'b',100,0).game;
   game=deploy(game,'a','chiayi-city',1000).game;

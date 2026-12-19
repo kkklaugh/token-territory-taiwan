@@ -557,3 +557,27 @@
  .ticker-track{animation:none;white-space:nowrap}
  .ticker-track>span[aria-hidden="true"]{display:none}
 }
+
+/* Township preview: shared map controls occupy no extra dashboard height. */
+.zoom-map{touch-action:none;user-select:none;cursor:grab}
+.zoom-map.dragging,.zoom-map.dragging *{cursor:grabbing!important}
+.map-granularity{font-size:10px;color:#9bb2b9;white-space:nowrap}
+.map-viewport-controls{position:absolute;right:10px;bottom:10px;z-index:3;display:flex;align-items:center;gap:4px;background:#101c24ed;padding:4px;border:1px solid #34454f;border-radius:6px;box-shadow:0 3px 10px #0004}
+.map-viewport-controls span{font-size:10px;color:#a9c3c7;padding:0 5px;font-variant-numeric:tabular-nums;min-width:32px;text-align:center}
+.map-viewport-controls button{min-width:28px;height:28px;padding:0 6px;background:#1b2c35;color:#cde5df;border:1px solid #3c5158;border-radius:4px;line-height:1;font-weight:600}
+.map-viewport-controls button:hover:not(:disabled){background:#244b47;border-color:#70d7b3}
+.county-outline{opacity:.66}
+.town-label text{fill:#d8e9eb;stroke:#14212c;paint-order:stroke;font-weight:600;stroke-linejoin:round}
+.town-label.selected text{fill:#e8fff1;font-weight:700}
+.map-select{max-width:135px}
+.frontline-status{display:grid;gap:4px;padding:6px 7px;margin:5px 0 6px;border:1px solid #34464c;border-radius:5px;background:#12232b;font-size:10px;line-height:1.3}
+.frontline-status>div:first-child{display:flex;justify-content:space-between;gap:4px}
+.frontline-status.support{border-color:#3d826d;background:#17332f}.frontline-status.support b{color:#75e4ba}
+.frontline-status.encircled{border-color:#87565a;background:#342529}.frontline-status.encircled b{color:#f6a0a0}
+.neighbor-counts{display:flex;gap:9px;color:#a3bbc1;flex-wrap:wrap}
+.neighbor-counts span:first-child{color:#7fddbd}.neighbor-counts span:nth-child(2){color:#ec9697}
+.regions-list .region-row>span:nth-child(2){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:650px){.map-viewport-controls{right:7px;bottom:8px}.map-viewport-controls button{height:34px;min-width:34px}.map-granularity{font-size:10px}.map-select{max-width:165px}}
+@media(max-height:810px) and (min-width:901px){.frontline-status{padding:4px 6px;margin:3px 0;gap:2px}}
+
+@media(hover:none){.zoom-map:not(.zoomed){touch-action:pan-y}}

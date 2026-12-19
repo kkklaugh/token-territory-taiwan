@@ -24,11 +24,27 @@ export function migrateGame(game){
  const regions=game.regions.map(r=>{const owner=teamOf(r.owner);return {...r,owner,forces:{...emptyForces(),...(owner?{[owner]:r.current_defense}:{})},current_defense:owner?r.current_defense:r.initial_defense}});
  return {...game,version:3,players,regions,history:game.history.map(h=>({...h,team:teamOf(h.playerId),previousOwner:teamOf(h.previousOwner),legacy:true}))};
 }
-export function neededFirepower(region,team){
- if(!teamInfo(team))return region.owner?region.current_defense+1:region.initial_defense;
- if(region.owner===team)return 1;
- return Math.max(1,(region.owner?region.current_defense+1:region.initial_defense)-(region.forces[team]??0));
+// Sandbox township front-line rules. Effective garrison (not raw spend) determines ownership.
+export function attackConditions(region,team,regions=[]){
+ const byTeam=!!teamInfo(team),friendly=byTeam&&region.owner===team;
+ const base=friendly?1:Math.max(1,(region.owner?region.current_defense+1:region.initial_defense)-(byTeam?(region.forces[team]??0):0));
+ const adjacent=(region.neighbors??[]).map(id=>regions.find(r=>r.id===id)).filter(Boolean);
+ const allied=adjacent.filter(r=>r.owner===team&&byTeam).length;
+ const enemies=adjacent.filter(r=>r.owner&&r.owner!==team&&byTeam).length;
+ const neutral=adjacent.length-allied-enemies;
+ const modifier=!byTeam||friendly||region.level!=='township'?'normal':allied?'support':adjacent.length&&enemies===adjacent.length?'encircled':'normal';
+ const [numerator,denominator]=modifier==='support'?[5,4]:modifier==='encircled'?[1,2]:[1,1];
+ const required=Number((BigInt(base)*BigInt(denominator)+BigInt(numerator)-1n)/BigInt(numerator));
+ return {base,required,modifier,numerator,denominator,allied,enemies,neutral,total:adjacent.length};
 }
+export function effectiveDeployment(amount,conditions){
+ if(!Number.isSafeInteger(amount)||amount<0)return 0;
+ const result=BigInt(amount)*BigInt(conditions.numerator)/BigInt(conditions.denominator);
+ if(result>BigInt(Number.MAX_SAFE_INTEGER))throw Error('部署軍力超過上限。');
+ return Number(result);
+}
+export function neededFirepower(region,team,regions=[]){return attackConditions(region,team,regions).required;}
+
 const fail=(msg)=>{throw new Error(msg)};
 const integer=(x)=>Number.isSafeInteger(x)&&x>=0;
 const short=(x,n)=>typeof x==='string'&&x.length>0&&x.length<=n;
@@ -73,13 +89,15 @@ export function deploy(game,playerId,regionId,amount){
  if(!integer(amount)||amount<=0)fail('請投入正整數火力。');
  if(amount>player.pool)fail('火力池不足。');
  const team=player.team,friendly=region.owner===team,forces={...region.forces};
- const ownBefore=forces[team],required=neededFirepower(region,team);
- forces[team]+=amount;if(!integer(forces[team]))fail('防禦值超過上限。');
+ const ownBefore=forces[team],conditions=attackConditions(region,team,game.regions),required=conditions.required;
+ const deployedAmount=effectiveDeployment(amount,conditions);
+ if(deployedAmount<1)fail('投入火力不足以形成駐軍。');
+ forces[team]+=deployedAmount;if(!integer(forces[team]))fail('防禦值超過上限。');
  const win=friendly||amount>=required;
  const owner=win?team:region.owner;
  const outcome=friendly?'reinforce':win?(region.owner?'steal':'capture'):'fail';
  const after=owner?forces[owner]:region.initial_defense;
- const event={id:globalThis.crypto.randomUUID(),date:Date.now(),regionId,regionName:region.name,playerId,playerName:player.name,team,previousOwner:region.owner,outcome,amount,threshold:required,defenseBefore:region.current_defense,defenseAfter:after,poolAfter:player.pool-amount,gap:friendly?0:amount-required,teamBefore:ownBefore,teamAfter:forces[team],ownerAfter:owner,forces:{...forces}};
+ const event={id:globalThis.crypto.randomUUID(),date:Date.now(),regionId,regionName:(region.parent_name??'')+region.name,playerId,playerName:player.name,team,previousOwner:region.owner,outcome,amount,deployedAmount,tacticalModifier:conditions.modifier,threshold:required,defenseBefore:region.current_defense,defenseAfter:after,poolAfter:player.pool-amount,gap:friendly?0:amount-required,teamBefore:ownBefore,teamAfter:forces[team],ownerAfter:owner,forces:{...forces}};
  const next={...game,players:game.players.map(p=>p.id===playerId?{...p,pool:p.pool-amount}:p),regions:game.regions.map(r=>r.id===regionId?{...r,forces,owner,current_defense:after}:r),history:[event,...game.history].slice(0,300)};
  return {game:next,event};
 }

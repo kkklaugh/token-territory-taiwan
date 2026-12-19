@@ -23,3 +23,30 @@ export const labels:Record<string,{p:Pt;offset?:[number,number]}> = {
  'chiayi-city':{p:[120.45,23.48],offset:[-77,-3]},'chiayi':{p:[120.59,23.48],offset:[10,20]},'tainan':{p:[120.25,23.16]},'kaohsiung':{p:[120.53,22.98],offset:[16,-5]},
  'pingtung':{p:[120.65,22.5],offset:[0,15]},'yilan':{p:[121.63,24.64]},'hualien':{p:[121.34,23.75]},'taitung':{p:[121.04,22.85]}
 };
+
+// Shared topology retains exact borders while avoiding duplicated GeoJSON rings.
+// Decode only on first use; subsequent pan/zoom never reparses coordinates.
+import townshipTopology from './township-shapes.json';
+type MapShape={id:string;path:string;center:[number,number]};
+let townshipGeometry:{towns:MapShape[];counties:MapShape[]}|undefined;
+export function getTownshipShapes(){
+ if(townshipGeometry)return townshipGeometry;
+ const arcs=townshipTopology.arcs.map(a=>{let x=0,y=0;return a.map(p=>{x+=p[0];y+=p[1];return [x/100000,y/100000]})});
+ const insets=townshipTopology.insets as Record<string,number[]>;
+ const transform=(id:string,p:Pt):[number,number]=>{
+  if(!insets[id])return project(p);
+  const [cx,cy,k]=insets[id],[ox,oy]=insetCenters[id];return [ox+(p[0]-cx)*k,oy-(p[1]-cy)*k];
+ };
+ const build=(g:typeof townshipTopology.towns[number]):MapShape=>{
+  const path=g.polygons.map(poly=>poly.map(ring=>{
+   const points=ring.flatMap((i,n)=>{const a=i<0?[...arcs[~i]].reverse():arcs[i];return n?a.slice(1):a});
+   return points.map((p,k)=>{const [x,y]=transform(g.parent,p);return (k?'L':'M')+x.toFixed(2)+','+y.toFixed(2)}).join('')+'Z'
+  }).join('')).join('');
+  return {id:g.id,path,center:g.center as [number,number]};
+ };
+ townshipGeometry={towns:townshipTopology.towns.map(build),counties:townshipTopology.counties.map(build)};
+ return townshipGeometry;
+}
+export function countyCenter(id:string):[number,number]{
+ return insetCenters[id]??project(labels[id]?.p??[121,24]);
+}
